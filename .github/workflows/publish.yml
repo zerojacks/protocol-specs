@@ -1,4 +1,4 @@
-name: Validate and publish protocol specs
+name: Validate, compile, and publish protocol specs
 
 on:
   push:
@@ -20,8 +20,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      pages: write
+      contents: write
     steps:
       - name: Check out protocol specs
         uses: actions/checkout@v4
@@ -37,31 +36,21 @@ jobs:
           mkdir -p dist
           cp -R schema/. dist/
           cargo run --manifest-path compiler/spec-tools/Cargo.toml --release -- compile --input schema --output dist/protocol-dictionary.bin
-          cp site/index.html dist/index.html
 
-      - name: Configure GitHub Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
+      - name: Publish latest release assets
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
         with:
-          enablement: true
-
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          tag_name: latest
+          target_commitish: main
+          name: Latest Protocol Specs
+          body: Automatically generated protocol configuration and compiled dictionary from the main branch.
+          make_latest: true
+          overwrite_files: true
+          files: |
+            dist/csg13/csg13.yaml
+            dist/csg16/csg16.yaml
+            dist/dlt645-2007/dlt645.yaml
+            dist/ms/task_ms.yaml
+            dist/di.schema.json
+            dist/protocol-dictionary.bin

@@ -1,21 +1,21 @@
 # Protocol Specs
 
-独立维护 `spec-engine` 使用的 YAML 协议字典。这里的 YAML 是配置源；GitHub Actions 会校验配置、编译二进制字典，并将 YAML 与二进制产物发布到 GitHub Pages。仓库内的 `compiler/` 包含用于验证和编译的 Rust 工具，因此流水线不需要访问私有的 `spec-engine` 仓库。
+独立维护 `spec-engine` 使用的 YAML 协议字典。这里的 YAML 是配置源；GitHub Actions 会校验配置、编译二进制字典，并将 YAML 与二进制产物发布为 GitHub Release 资产。仓库内的 `compiler/` 包含用于验证和编译的 Rust 工具，因此流水线不需要访问私有的 `spec-engine` 仓库。
 
 ## 协议配置
 
 | 协议 | 源文件 | 发布后 URL |
 | --- | --- | --- |
-| CSG 1.3 | `schema/csg13/csg13.yaml` | `https://zerojacks.github.io/protocol-specs/csg13/csg13.yaml` |
-| CSG 1.6 | `schema/csg16/csg16.yaml` | `https://zerojacks.github.io/protocol-specs/csg16/csg16.yaml` |
-| DL/T 645-2007 | `schema/dlt645-2007/dlt645.yaml` | `https://zerojacks.github.io/protocol-specs/dlt645-2007/dlt645.yaml` |
-| MS Task | `schema/ms/task_ms.yaml` | `https://zerojacks.github.io/protocol-specs/ms/task_ms.yaml` |
+| CSG 1.3 | `schema/csg13/csg13.yaml` | `https://github.com/zerojacks/protocol-specs/releases/latest/download/csg13.yaml` |
+| CSG 1.6 | `schema/csg16/csg16.yaml` | `https://github.com/zerojacks/protocol-specs/releases/latest/download/csg16.yaml` |
+| DL/T 645-2007 | `schema/dlt645-2007/dlt645.yaml` | `https://github.com/zerojacks/protocol-specs/releases/latest/download/dlt645.yaml` |
+| MS Task | `schema/ms/task_ms.yaml` | `https://github.com/zerojacks/protocol-specs/releases/latest/download/task_ms.yaml` |
 
 Viewer 当前需要 YAML 配置 URL。以 CSG 1.3 为例，将上述 URL 填入“Engine 配置 YAML 地址”，默认协议填 `csg13`。配置服务须允许跨域请求（CORS）。
 
 编译后的二进制字典也会发布为：
 
-`https://zerojacks.github.io/protocol-specs/protocol-dictionary.bin`
+`https://github.com/zerojacks/protocol-specs/releases/latest/download/protocol-dictionary.bin`
 
 目前 Viewer 的网页启动入口接收 YAML，不接收这个二进制文件。
 
@@ -23,11 +23,11 @@ Viewer 当前需要 YAML 配置 URL。以 CSG 1.3 为例，将上述 URL 填入�
 
 修改 `schema/` 下的配置并推送到 `main` 后，GitHub Actions 会：
 
-1. 使用 `zerojacks/spec-engine` 中的 `spec` 工具验证 YAML。
+1. 使用仓库内的 `spec` 工具验证 YAML。
 2. 将全部协议配置编译为 `protocol-dictionary.bin`。
-3. 把 YAML、Schema 和编译结果部署到 GitHub Pages。
+3. 更新 `latest` Release 中的 YAML、Schema 和编译二进制资产。
 
-Pull request 会运行验证与编译，但不会部署。首次部署前，在 GitHub 仓库设置中启用 Pages，并将发布来源设为 **GitHub Actions**。
+Pull request 会运行验证与编译，但不会发布 Release。`main` 分支推送会更新固定的 `latest` Release 下载链接。
 
 ## 本地验证和编译
 
