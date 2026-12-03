@@ -4,20 +4,20 @@
 
 ## 协议配置
 
-| 协议 | 源文件 | 发布后 URL |
+| 协议 | 源文件 | Viewer 配置 URL |
 | --- | --- | --- |
-| CSG 1.3 | `schema/csg13/csg13.yaml` | `https://github.com/zerojacks/protocol-specs/releases/latest/download/csg13.yaml` |
-| CSG 1.6 | `schema/csg16/csg16.yaml` | `https://github.com/zerojacks/protocol-specs/releases/latest/download/csg16.yaml` |
-| DL/T 645-2007 | `schema/dlt645-2007/dlt645.yaml` | `https://github.com/zerojacks/protocol-specs/releases/latest/download/dlt645.yaml` |
-| MS Task | `schema/ms/task_ms.yaml` | `https://github.com/zerojacks/protocol-specs/releases/latest/download/task_ms.yaml` |
+| CSG 1.3 | `schema/csg13/csg13.yaml` | `https://raw.githubusercontent.com/zerojacks/protocol-specs/artifacts/csg13/csg13.yaml` |
+| CSG 1.6 | `schema/csg16/csg16.yaml` | `https://raw.githubusercontent.com/zerojacks/protocol-specs/artifacts/csg16/csg16.yaml` |
+| DL/T 645-2007 | `schema/dlt645-2007/dlt645.yaml` | `https://raw.githubusercontent.com/zerojacks/protocol-specs/artifacts/dlt645-2007/dlt645.yaml` |
+| MS Task | `schema/ms/task_ms.yaml` | `https://raw.githubusercontent.com/zerojacks/protocol-specs/artifacts/ms/task_ms.yaml` |
 
-Viewer 当前需要 YAML 配置 URL。以 CSG 1.3 为例，将上述 URL 填入“Engine 配置 YAML 地址”，默认协议填 `csg13`。配置服务须允许跨域请求（CORS）。
+Viewer 当前需要 YAML 配置 URL。以 CSG 1.3 为例，将上述 URL 填入“Engine 配置 YAML 地址”，默认协议填 `csg13`。这些 URL 指向构建后 `artifacts` 分支上的 YAML；`raw.githubusercontent.com` 支持网页跨域读取。
 
 编译后的二进制字典也会发布为：
 
-`https://github.com/zerojacks/protocol-specs/releases/latest/download/protocol-dictionary.bin`
+`https://raw.githubusercontent.com/zerojacks/protocol-specs/artifacts/protocol-dictionary.bin`
 
-目前 Viewer 的网页启动入口接收 YAML，不接收这个二进制文件。
+另外，GitHub Release 也提供便于下载的资产。Viewer 网页入口目前接收 YAML，不接收二进制文件。
 
 ## 发布流程
 
@@ -25,9 +25,10 @@ Viewer 当前需要 YAML 配置 URL。以 CSG 1.3 为例，将上述 URL 填入�
 
 1. 使用仓库内的 `spec` 工具验证 YAML。
 2. 将全部协议配置编译为 `protocol-dictionary.bin`。
-3. 更新 `latest` Release 中的 YAML、Schema 和编译二进制资产。
+3. 把 YAML、Schema 和编译二进制推送到 `artifacts` 分支，供浏览器跨域读取。
+4. 更新 `latest` Release 中便于下载的 YAML 和二进制资产。
 
-Pull request 会运行验证与编译，但不会发布 Release。`main` 分支推送会更新固定的 `latest` Release 下载链接。
+Pull request 会运行验证与编译，但不会发布产物。`main` 分支推送会更新 `artifacts` 分支和固定的 `latest` Release。
 
 ## 本地验证和编译
 

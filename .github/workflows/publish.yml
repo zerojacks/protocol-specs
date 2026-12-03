@@ -37,6 +37,16 @@ jobs:
           cp -R schema/. dist/
           cargo run --manifest-path compiler/spec-tools/Cargo.toml --release -- compile --input schema --output dist/protocol-dictionary.bin
 
+      - name: Publish CORS-enabled artifacts
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: artifacts
+          force_orphan: true
+          commit_message: Publish artifacts from ${{ github.sha }}
+
       - name: Publish latest release assets
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
