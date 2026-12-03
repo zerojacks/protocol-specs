@@ -30,9 +30,9 @@ Viewer 当前需要 YAML 配置 URL。以 CSG 1.3 为例，将上述 URL 填入�
 
 Pull request 会运行验证与编译，但不会发布产物。`main` 分支推送会更新 `artifacts` 分支和固定的 `latest` Release。
 
-Gitee 仓库 `zerokit/protocol-specs` 以 `master` 为镜像分支，并使用 `.gitee/workflows/publish.yml` 执行相同的配置验证和字典编译。首次启用 Gitee Go 后，需要在仓库流水线变量中添加 `GITEE_USERNAME` 和有仓库写入权限的 `GITEE_TOKEN`，流水线会把 YAML 和编译字典推送到 Gitee 的 `artifacts` 分支。此流水线不会创建 Gitee Release。
+Gitee 仓库 `zerokit/protocol-specs` 的 `master` 是代码镜像。Gitee Go 的流水线需要在 Gitee 网页端新建和编排；仅向仓库推送 `.gitee/workflows/*.yml` 不会自动创建流水线。请进入仓库“流水线”页，点击“新建流水线”，选择 `master` 作为代码源并配置提交触发，然后添加 Rust 构建任务运行上面的验证和编译命令。Gitee 流水线的具体任务插件、变量和制品发布目标需在该 UI 中配置。
 
-Gitee 的 Raw 地址目前不支持本项目网页所需的跨域读取。因此网页 Viewer 继续使用上方 `raw.githubusercontent.com` 的配置 URL；Gitee `artifacts` 分支用于镜像和下载，不应作为浏览器中的 Engine 配置 URL。
+Gitee 的 Raw 地址目前不支持本项目网页所需的跨域读取。因此网页 Viewer 继续使用上方 `raw.githubusercontent.com` 的配置 URL；即使将来在 Gitee 发布 `artifacts` 分支，也不能直接作为浏览器中的 Engine 配置 URL。
 
 ## 本地验证和编译
 
