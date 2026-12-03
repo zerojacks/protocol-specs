@@ -23,24 +23,17 @@ jobs:
       - name: Check out protocol specs
         uses: actions/checkout@v4
 
-      - name: Check out spec-engine tools
-        uses: actions/checkout@v4
-        with:
-          repository: zerojacks/spec-engine
-          ref: main
-          path: .build/spec-engine
-
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
       - name: Validate protocol schemas
-        run: cargo run --manifest-path .build/spec-engine/spec-tools/Cargo.toml --release -- validate --input schema
+        run: cargo run --manifest-path compiler/spec-tools/Cargo.toml --release -- validate --input schema
 
       - name: Compile dictionary and prepare Pages files
         run: |
           mkdir -p dist
           cp -R schema/. dist/
-          cargo run --manifest-path .build/spec-engine/spec-tools/Cargo.toml --release -- compile --input schema --output dist/protocol-dictionary.bin
+          cargo run --manifest-path compiler/spec-tools/Cargo.toml --release -- compile --input schema --output dist/protocol-dictionary.bin
           cp site/index.html dist/index.html
 
       - name: Configure GitHub Pages

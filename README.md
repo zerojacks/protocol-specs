@@ -1,6 +1,6 @@
 # Protocol Specs
 
-独立维护 `spec-engine` 使用的 YAML 协议字典。这里的 YAML 是配置源；GitHub Actions 会校验配置、编译二进制字典，并将 YAML 与二进制产物发布到 GitHub Pages。
+独立维护 `spec-engine` 使用的 YAML 协议字典。这里的 YAML 是配置源；GitHub Actions 会校验配置、编译二进制字典，并将 YAML 与二进制产物发布到 GitHub Pages。仓库内的 `compiler/` 包含用于验证和编译的 Rust 工具，因此流水线不需要访问私有的 `spec-engine` 仓库。
 
 ## 协议配置
 
@@ -31,11 +31,11 @@ Pull request 会运行验证与编译，但不会部署。首次部署前，在 
 
 ## 本地验证和编译
 
-在此仓库根目录，且旁边有 `spec-engine` 仓库时运行：
+在此仓库根目录运行：
 
 ```powershell
-cargo run --manifest-path ..\spec-tools\Cargo.toml --release -- validate --input schema
-cargo run --manifest-path ..\spec-tools\Cargo.toml --release -- compile --input schema --output protocol-dictionary.bin
+cargo run --manifest-path compiler\spec-tools\Cargo.toml --release -- validate --input schema
+cargo run --manifest-path compiler\spec-tools\Cargo.toml --release -- compile --input schema --output protocol-dictionary.bin
 ```
 
-`spec-engine/schema` 保留为现有 `embedded-schema` 构建的兼容副本；后续协议配置以本仓库为发布源。
+`compiler/` 是从 `spec-engine` 同步的工具源码快照；编译器更新时应一并同步。`spec-engine/schema` 保留为现有 `embedded-schema` 构建的兼容副本；后续协议配置以本仓库为发布源。

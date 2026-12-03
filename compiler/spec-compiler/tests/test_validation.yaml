@@ -1,0 +1,9 @@
+data_items:
+  # 测试：未知字段 decimals（应该是 decimal）
+  - id: "TEST0001"
+    name: "测试BCD字段"
+    protocol: "test"
+    type: bcd
+    length: 4
+    decimals: 2  # 错误：应该是 decimal
+    unit: "kWh"
