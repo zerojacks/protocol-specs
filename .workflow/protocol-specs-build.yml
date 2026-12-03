@@ -46,7 +46,7 @@ stages:
     description: "Automated protocol specifications build. Dictionary generated from\
       \ master build ${GITEE_PIPELINE_BUILD_NUMBER}."
     tagName: "protocol-specs-${GITEE_PIPELINE_BUILD_NUMBER}"
-    upstreamArtifact: []
+    upstreamArtifact: [protocol-specs-dist]
     assertFiles:
     - dist/protocol-dictionary.bin
     prerelease: false
