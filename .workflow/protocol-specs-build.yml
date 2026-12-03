@@ -13,8 +13,9 @@ stages:
     image: docker.m.daocloud.io/library/rust:1-bookworm
     command:
     - set -eu
-    - export CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse
-    - export CARGO_REGISTRIES_CRATES_IO_INDEX=sparse+https://rsproxy.cn/index/
+    - mkdir -p "$HOME/.cargo"
+    - "printf '%s\\n' '[source.crates-io]' 'replace-with = \"rsproxy\"' '' '[source.rsproxy]'\
+      \ 'registry = \"sparse+https://rsproxy.cn/index/\"' > \"$HOME/.cargo/config.toml\""
     - cargo run --manifest-path compiler/spec-tools/Cargo.toml --release -- validate
       --input schema
     - mkdir -p dist
