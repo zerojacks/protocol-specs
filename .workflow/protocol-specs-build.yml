@@ -34,6 +34,28 @@ stages:
       resource:
         cpu: "2"
         memory: "4"
+- name: release
+  displayName: release
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: release@gitee
+    name: b579ce07-e1ef-4471-ac2f-ded14de77ba8
+    displayName: Gitee Release
+    releaseName: "Protocol specs build ${GITEE_PIPELINE_BUILD_NUMBER}"
+    description: "Automated protocol specifications build. Dictionary generated from\
+      \ master build ${GITEE_PIPELINE_BUILD_NUMBER}."
+    tagName: "protocol-specs-${GITEE_PIPELINE_BUILD_NUMBER}"
+    upstreamArtifact: []
+    assertFiles:
+    - dist/protocol-dictionary.bin
+    prerelease: false
+    allowUpdate: true
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
 triggers:
   trigger: auto
   push:
