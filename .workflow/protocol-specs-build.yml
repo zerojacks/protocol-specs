@@ -10,7 +10,7 @@ stages:
   - step: execute@docker
     name: 05137969-43f8-4bff-98de-aed793011a8c
     displayName: validate-and-compile
-    image: rust:1-bookworm
+    image: docker.io/library/rust:1-bookworm
     command:
     - set -eu
     - cargo run --manifest-path compiler/spec-tools/Cargo.toml --release -- validate
