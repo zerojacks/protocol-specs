@@ -1,6 +1,5 @@
 [workspace]
 members = [
-    "spec-compiler",
     "spec-tools",
 ]
 resolver = "2"
@@ -13,6 +12,7 @@ license = "MIT"
 repository = "https://github.com/zerojacks/protocol-specs"
 
 [workspace.dependencies]
+spec-compiler = { git = "https://github.com/zerojacks/spec-engine", package = "spec-compiler", branch = "main" }
 serde = { version = "1.0", features = ["derive"] }
 serde_yaml = "0.9"
 bincode = "1.3"
