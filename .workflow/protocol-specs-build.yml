@@ -1,0 +1,67 @@
+version: "1.0"
+name: 流水线-202612031154
+displayName: protocol-specs-build
+stages:
+- name: build
+  displayName: build
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: execute@docker
+    name: 05137969-43f8-4bff-98de-aed793011a8c
+    displayName: validate-and-compile
+    image: docker.m.daocloud.io/library/rust:1-bookworm
+    command:
+    - set -eu
+    - mkdir -p "$HOME/.cargo"
+    - "printf '%s\\n' '[source.crates-io]' 'replace-with = \"rsproxy\"' '' '[source.rsproxy]'\
+      \ 'registry = \"sparse+https://rsproxy.cn/index/\"' > \"$HOME/.cargo/config.toml\""
+    - cargo run --manifest-path compiler/spec-tools/Cargo.toml --release -- validate
+      --input schema
+    - mkdir -p dist
+    - cp -R schema/. dist/
+    - cargo run --manifest-path compiler/spec-tools/Cargo.toml --release -- compile
+      --input schema --output dist/protocol-dictionary.bin
+    - test -s dist/protocol-dictionary.bin
+    - ls -lh dist/protocol-dictionary.bin
+    artifacts:
+    - name: protocol-specs-dist
+      path:
+      - dist
+      type: .tar.gz
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
+- name: release
+  displayName: release
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: release@gitee
+    name: b579ce07-e1ef-4471-ac2f-ded14de77ba8
+    displayName: Gitee Release
+    releaseName: "Protocol specs build ${GITEE_PIPELINE_BUILD_NUMBER}"
+    description: "Automated protocol specifications build. Dictionary generated from\
+      \ master build ${GITEE_PIPELINE_BUILD_NUMBER}."
+    tagName: "protocol-specs-${GITEE_PIPELINE_BUILD_NUMBER}"
+    upstreamArtifact: [protocol-specs-dist]
+    assertFiles:
+    - dist/protocol-dictionary.bin
+    prerelease: false
+    allowUpdate: true
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
+triggers:
+  trigger: auto
+  push:
+    branches:
+      prefix: []
+      precise:
+      - master
+      include: []
+notify: []
