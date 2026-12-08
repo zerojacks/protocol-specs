@@ -26334,6 +26334,37 @@ data_items:
         type: bcd
         unit: "%"
         decimals: 1
+  
+  - id: "E1008020"
+    name: "日 电流不平衡度合格率统计数据"
+    protocol: "csg13"
+    region: ["海南"]
+    length: 16
+    fields:
+      - name: "最高电流不平衡度"
+        length: 2
+        type: bcd
+        unit: "%"
+        decimals: 1
+      - name: "最高电流不平衡度出现时间"
+        length: 4
+        type: bcd
+        time: "mmhhDDMM"
+      - name: "最低电流不平衡度"
+        length: 2
+        type: bcd
+        unit: "%"
+        decimals: 1
+      - name: "最低电流不平衡度出现时间"
+        length: 4
+        type: bcd
+        time: "mmhhDDMM"
+      - name: "电流不平衡度平均值"
+        length: 2
+        type: bcd
+        unit: "%"
+        decimals: 1
+ 
   - id: "E1008021"
     name: "日 电压不平衡度合格率统计数据"
     protocol: "csg13"
@@ -26386,6 +26417,7 @@ data_items:
         type: bcd
         unit: "%"
         decimals: 1
+        
   - id: "E100C020"
     name: "月 电流不平衡度合格率统计数据"
     protocol: "csg13"
