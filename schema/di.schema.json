@@ -238,7 +238,7 @@
         },
         "external_protocol": {
           "type": "string",
-          "description": "type: external 专用：内嵌报文该用哪个外部协议解析器（registry.rs 里注册的名字，如 dlt645-2007）。注意不是 protocol —— protocol 表示这条 DI 自己归属哪个协议标准，两者语义不同，写成 protocol 会在编译期直接 panic。"
+          "description": "type: external 专用：可选的内嵌报文协议标识。不填写时由宿主解析器自动识别。注意不是 protocol —— protocol 表示这条 DI 自己归属哪个协议标准，两者语义不同。"
         },
         "items": {
           "type": "array",
@@ -264,10 +264,6 @@
         {
           "if": { "properties": { "type": { "const": "switch" } }, "required": ["type"] },
           "then": { "required": ["on", "cases"] }
-        },
-        {
-          "if": { "properties": { "type": { "const": "external" } }, "required": ["type"] },
-          "then": { "required": ["external_protocol"] }
         },
         {
           "if": { "properties": { "type": { "const": "template" } }, "required": ["type"] },
