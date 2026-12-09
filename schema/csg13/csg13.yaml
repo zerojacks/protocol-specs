@@ -24371,7 +24371,6 @@ data_items:
         ref_id: frame_length
       - name: "中继报文"
         type: external
-        external_protocol: dlt645-2007
         length_ref: frame_length
 
   - id: "E3020002"
@@ -24408,7 +24407,6 @@ data_items:
         ref_id: frame_length
       - name: "中继报文"
         type: external
-        external_protocol: dlt645-2007
         length_ref: frame_length
 
   - id: "05E00001"
