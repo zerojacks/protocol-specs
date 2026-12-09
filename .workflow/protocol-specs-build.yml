@@ -50,7 +50,8 @@ stages:
     description: "Automated protocol specifications build. Dictionary generated from\
       \ master build ${GITEE_PIPELINE_BUILD_NUMBER}."
     tagName: "protocol-specs-${GITEE_PIPELINE_BUILD_NUMBER}"
-    upstreamArtifact: [protocol-specs-dist]
+    upstreamArtifact:
+    - protocol-specs-dist
     assertFiles:
     - dist/protocol-dictionary.bin
     prerelease: false
@@ -69,3 +70,5 @@ triggers:
       - master
       include: []
 notify: []
+ref_variable:
+- SPEC_ENGINE_GITHUB_TOKEN
