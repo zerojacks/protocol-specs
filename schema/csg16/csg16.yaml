@@ -1,3 +1,12 @@
+# yaml-language-server: $schema=../di.schema.json
+
+# Generated from ../../../../CSG13.xml according to docs/DI dictionary YAML schema design.
+# Nested XML dataItem ids are preserved when they are valid hexadecimal DI ids.
+# XML splitByLength nodes are expanded recursively as container fields.
+# Unknown legacy XML <type> values and non-integer lengths are preserved as custom handlers for later refinement.
+# Duplicate top-level XML (id, protocol, region) entries skipped after first definition: 0115000/csg13/南网, 0118000/csg13/南网, 0060FF00/csg13/南网, 0061FF00/csg13/南网, 0062FF00/csg13/南网, 0063FF00/csg13/南网, 0064FF00/csg13/南网, 0065FF00/csg13/南网, 0066FF00/csg13/南网, 0067FF00/csg13/南网, 0068FF00/csg13/南网, E0010182/csg13/南网, E2000029/csg13/南网, E3020001/csg13/南网, E3020002/csg13/南网, E3010001/csg13/南网, E3010002/csg13/南网, E3010003/csg13/南网, E3010007/csg13/南网, E3010008/csg13/南网
+
+
 data_items:
   - id: "E8010001"
     name: "确认"
@@ -60,7 +69,6 @@ data_items:
       - name: "报文内容"
         type: external
         length_ref: frame_length
-        external_protocol: dlt-645-2007
 
   - id: "E8020202"
     name: "删除任务"
@@ -75,7 +83,7 @@ data_items:
   - id: "E8000203"
     name: "查询未完成任务数"
     protocol: "csg16"
-    dir: 0
+    dir: "0"
     region: ["南网"]
     type: bin
     length: 0
@@ -83,7 +91,7 @@ data_items:
     name: "查询未完成任务数"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 2
     type: bin
   - id: "E8030204"
@@ -147,10 +155,9 @@ data_items:
       - name: "报文内容"
         type: external
         length_ref: frame_length
-        external_protocol: dlt-645-2007
 
   - id: "E8000206"
-    dir: 0
+    dir: "0"
     name: "查询剩余可分配任务数"
     protocol: "csg16"
     region: ["南网"]
@@ -184,7 +191,6 @@ data_items:
       - name: "报文内容"
         length_ref: frame_length
         type: external
-        external_protocol: dlt-645-2007
 
   - id: "E8020208"
     name: "启动任务"
@@ -202,42 +208,42 @@ data_items:
     name: "查询厂商代码和版本信息"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     type: bin
     length: 0
   - id: "E8000301"
     name: "查询厂商代码和版本信息"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 9
     fields:
       - name: "厂商代码"
         length: 2
-        type: ASCII
+        type: ascii
       - name: "芯片代码"
         length: 2
-        type: ASCII
+        type: ascii
       - name: "版本时间"
         length: 3
         type: bcd
         time: DDMMYY
       - name: "版本"
         length: 2
-        type: BCD
+        type: bcd
 
   - id: "E8000302"
     name: "查询本地通信模块运行模式信息"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     type: bin
     length: 0
   - id: "E8000302"
     name: "查询本地通信模块运行模式信息"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     fields:
       - name: "本地通信模式字"
         length: 1
@@ -274,7 +280,7 @@ data_items:
 
   - id: "E8000303"
     name: "查询主节点地址"
-    dir: 0
+    dir: "0"
     protocol: "csg16"
     region: ["南网"]
     type: bin
@@ -283,7 +289,7 @@ data_items:
     name: "查询主节点地址"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 6
     type: hex
   - id: "E8030304"
@@ -320,14 +326,14 @@ data_items:
     name: "查询从节点数量"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     length: 0
     type: bin
   - id: "E8000305"
     name: "查询从节点数量"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 2
     type: bin
   - id: "E8030306"
@@ -368,14 +374,14 @@ data_items:
     name: "查询从节点主动注册进度"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     length: 0
     type: bin
   - id: "E8000307"
     name: "查询从节点主动注册进度"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 1
     type: bin
   - id: "E8030308"
@@ -404,14 +410,14 @@ data_items:
     name: "查询映射表从节点数量"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     length: 0
     type: bin
   - id: "E8000309"
     name: "查询映射表从节点数量"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 2
     unit: "个"
     type: bin
@@ -459,14 +465,14 @@ data_items:
     name: "查询任务建议超时时间"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     length: 0
     type: bin
   - id: "E800030B"
     name: "查询任务建议超时时间"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 8
     fields:
       - name: "优先级 0 的任务建议超时时间"
@@ -634,28 +640,28 @@ data_items:
     name: "查询网络是否支持分钟采集"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     length: 0
     type: bin
   - id: "E80403F0"
     name: "返回网络是否支持分钟采集"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 1
     type: bin
   - id: "E80303F1"
     name: "查询上报间隔"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     length: 0
     type: bin
   - id: "E80403F1"
     name: "返回查询上报间隔"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 1
     fields:
       - name: "是否支持分钟采集"
@@ -667,14 +673,14 @@ data_items:
     name: "查询上报开关"
     protocol: "csg16"
     region: ["南网"]
-    dir: 0
+    dir: "0"
     length: 0
     type: bin
   - id: "E80403F2"
     name: "返回查询上报开关"
     protocol: "csg16"
     region: ["南网"]
-    dir: 1
+    dir: "1"
     length: 1
     type: bin
   - id: "E80204F1"
@@ -705,8 +711,7 @@ data_items:
       - name: "报文内容"
         type: external
         length_ref: frame_length
-        external_protocol: dlt-645-2007
-
+  
   - id: "E8020402"
     name: "添加从节点"
     protocol: "csg16"
@@ -720,7 +725,7 @@ data_items:
         type: repeat
         count_ref: count
         element:
-          fields:
+          fields: 
             - name: "从节点{index}地址"
               length: 6
               type: hex
@@ -744,3 +749,4 @@ templates:
       - name: "从节点相位信息"
         length: 2
         type: bin
+

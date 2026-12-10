@@ -111,10 +111,18 @@
     "candidateIds": {
       "type": "object",
       "additionalProperties": false,
-      "description": "编译期批量注册候选 DI id（比如费率1~63各自是独立可寻址的DI）。count 与 count_ref 二选一：count 是编译期已知的固定个数，count_ref 是运行时才知道、引用另一个字段的值。",
+      "description": "编译期批量注册候选 DI id（比如费率1~63各自是独立可寻址的DI）。count、count_ref、count_expr 三选一：count 是编译期固定个数，count_ref 引用已解析字段，count_expr 通过表达式计算运行时数量。",
       "properties": {
         "count": { "type": "integer", "minimum": 0 },
         "count_ref": { "type": "string" },
+        "count_expr": {
+          "type": "string",
+          "description": "repeat/candidate_ids 专用：通过表达式计算重复次数，如 \"$remaining / 4\"。"
+        },
+        "index_ref": {
+          "type": "string",
+          "description": "为当前迭代绑定序号别名，供嵌套字段通过 ref(...) 引用。"
+        },
         "id_expr": {
           "type": "string",
           "description": "例如 \"0x00030100 + index0*0x0100\"，用 index/index0 表示第几个候选。"
@@ -192,10 +200,18 @@
           "type": "string",
           "description": "repeat 专用：引用前面某个已打 ref_id 的字段的值作为重复次数（运行时才知道）。"
         },
+        "count_expr": {
+          "type": "string",
+          "description": "repeat 专用：通过表达式计算重复次数，如 \"$remaining / 4\"。"
+        },
         "count": {
           "type": "integer",
           "minimum": 0,
           "description": "repeat/candidate_ids 专用：编译期已知的固定重复次数。"
+        },
+        "index_ref": {
+          "type": "string",
+          "description": "为当前 repeat 迭代绑定序号别名，供 element 及后代字段引用。"
         },
         "bits_ref": {
           "type": "string",
@@ -311,10 +327,15 @@
     },
 
     "topLevelField": {
-      "description": "data_items 里的顶层条目：跟嵌套字段用的是同一套 field 定义，但要求必须有 id（顶层条目存在的意义就是给一个可寻址的 DI 码）。",
+      "description": "data_items 里的顶层条目：跟嵌套字段用的是同一套 field 定义；必须通过 id 定义一个可寻址 DI，或通过 candidate_ids 统一展开编译期候选 DI。",
       "allOf": [
         { "$ref": "#/$defs/field" },
-        { "required": ["id"] }
+        {
+          "anyOf": [
+            { "required": ["id"] },
+            { "required": ["candidate_ids"] }
+          ]
+        }
       ]
     },
 

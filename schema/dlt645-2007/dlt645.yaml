@@ -1,3 +1,11 @@
+# yaml-language-server: $schema=../di.schema.json
+
+# Generated from ../../../../CSG13.xml according to docs/DI dictionary YAML schema design.
+# Nested XML dataItem ids are preserved when they are valid hexadecimal DI ids.
+# XML splitByLength nodes are expanded recursively as container fields.
+# Unknown legacy XML <type> values and non-integer lengths are preserved as custom handlers for later refinement.
+# Duplicate top-level XML (id, protocol, region) entries skipped after first definition: 0115000/csg13/南网, 0118000/csg13/南网, 0060FF00/csg13/南网, 0061FF00/csg13/南网, 0062FF00/csg13/南网, 0063FF00/csg13/南网, 0064FF00/csg13/南网, 0065FF00/csg13/南网, 0066FF00/csg13/南网, 0067FF00/csg13/南网, 0068FF00/csg13/南网, E0010182/csg13/南网, E2000029/csg13/南网, E3020001/csg13/南网, E3020002/csg13/南网, E3010001/csg13/南网, E3010002/csg13/南网, E3010003/csg13/南网, E3010007/csg13/南网, E3010008/csg13/南网
+
 data_items:
   - id: "0000FF00"
     name: "(当前)组合有功电能数据块"
@@ -37361,7 +37369,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -37495,7 +37503,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -37629,7 +37637,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -37763,7 +37771,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -37897,7 +37905,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -38031,7 +38039,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -38165,7 +38173,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -38299,7 +38307,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -38433,7 +38441,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -38567,7 +38575,7 @@ data_items:
         time: ssmmhhDDMMYY
       - name: "操作者代码"
         length: 4
-        type: NORMAL
+        type: normal
       - name: "电表清零前正向有功总电能"
         length: 4
         unit: "kWh"
@@ -39147,7 +39155,7 @@ data_items:
     fields:
       - name: "字节长度"
         length: 1
-        type: BIN
+        type: bin
       - name: "发生时刻"
         length: 6
         type: bcd
@@ -42781,7 +42789,7 @@ data_items:
         fields:
           - name: "长度"
             length: 1
-            type: BCD
+            type: bcd
           - name: "功率误差监测时间"
             length: 3
             unit: "分"
@@ -42835,14 +42843,14 @@ data_items:
         fields:
           - name: "长度"
             length: 1
-            type: BCD
+            type: bcd
           - name: "电表设备状态得分"
             length: 2
             type: bin
           - name: "累计运行时间"
             length: 4
             unit: "分"
-            type: BCD
+            type: bcd
 
   - protocol: "dlt645-2007"
     region: ["南网"]
@@ -42929,7 +42937,7 @@ data_items:
         fields:
           - name: "长度"
             length: 1
-            type: BIN
+            type: bin
           - name_template: "上{ref:statistics_day_index}次日冻结时间"
             length: 5
             type: bcd
@@ -42938,16 +42946,16 @@ data_items:
             length: 5
             unit: "Kg/CO2-eq"
             decimals: 4
-            type: BCD
+            type: bcd
           - name_template: "上{ref:statistics_day_index}日冻结电碳因子"
             length: 3
             decimals: 4
-            type: BCD
+            type: bcd
           - name_template: "上{ref:statistics_day_index}日冻结正向有功电能"
             length: 5
             unit: "kwh"
             decimals: 4
-            type: BCD
+            type: bcd
   - id: "05E00001"
     name: "用户负荷识别数据"
     protocol: "dlt645-2007"
@@ -42956,77 +42964,77 @@ data_items:
     fields:
       - name: "长度"
         length: 1
-        type: BIN
+        type: bin
       - name: "时间"
         length: 5
-        type: BCD
+        type: bcd
         time: mmhhDDMMYY
       - name: "电器类型1编号"
         length: 1
-        type: BCD
+        type: bcd
       - name: "电器类型1组合有功电能"
         length: 4
         unit: "kWh"
-        type: BCD
+        type: bcd
       - name: "电器类型1使用时间"
         length: 2
         unit: "分钟"
-        type: BIN
+        type: bin
       - name: "电器类型2编号"
         length: 1
-        type: BCD
+        type: bcd
       - name: "电器类型2组合有功电能"
         length: 4
         unit: "kWh"
-        type: BCD
+        type: bcd
       - name: "电器类型2使用时间"
         length: 2
         unit: "分钟"
-        type: BIN
+        type: bin
       - name: "电器类型3编号"
         length: 1
-        type: BCD
+        type: bcd
       - name: "电器类型3组合有功电能"
         length: 4
         unit: "kWh"
-        type: BCD
+        type: bcd
       - name: "电器类型3使用时间"
         length: 2
         unit: "分钟"
-        type: BIN
+        type: bin
       - name: "电器类型4编号"
         length: 1
-        type: BCD
+        type: bcd
       - name: "电器类型4组合有功电能"
         length: 4
         unit: "kWh"
-        type: BCD
+        type: bcd
       - name: "电器类型4使用时间"
         length: 2
         unit: "分钟"
-        type: BIN
+        type: bin
       - name: "电器类型5编号"
         length: 1
-        type: BCD
+        type: bcd
       - name: "电器类型5组合有功电能"
         length: 4
         unit: "kWh"
-        type: BCD
+        type: bcd
       - name: "电器类型5使用时间"
         length: 2
         unit: "分钟"
-        type: BIN
+        type: bin
       - name: "电器类型6编号"
         length: 1
-        type: BCD
+        type: bcd
       - name: "电器类型6组合有功电能"
         length: 4
         unit: "kWh"
-        type: BCD
+        type: bcd
       - name: "电器类型6使用时间"
         length: 2
         unit: "分钟"
-        type: BIN
+        type: bin
     
   - id: "03300200"
     name: "需量清零总次数"
@@ -43041,7 +43049,7 @@ data_items:
     region: ["南网"]
     length: 1
     unit: "个"
-    type: BCD
+    type: bcd
   - id: "04010001"
     name: "第1套第1日时段表数据"
     protocol: "dlt645-2007"
@@ -43194,13 +43202,13 @@ data_items:
     protocol: "dlt645-2007"
     region: ["南网", "广东"]
     length: 1
-    type: BCD
+    type: bcd
   - id: "08000301"
     name: "空调开关机状态"
     protocol: "dlt645-2007"
     region: ["南网", "广东"]
     length: 1
-    type: BCD
+    type: bcd
   - id: "08000401"
     name: "空调制冷设置温度"
     protocol: "dlt645-2007"
@@ -43271,7 +43279,7 @@ data_items:
     length: 4
     unit: "kWh"
     decimals: 2
-    type: BCD
+    type: bcd
   - id: "00900101"
     name: "（当前）透支电量"
     protocol: "dlt645-2007"
@@ -43279,7 +43287,7 @@ data_items:
     length: 4
     unit: "kWh"
     decimals: 2
-    type: BCD
+    type: bcd
   - id: "00900200"
     name: "（当前）剩余金额"
     protocol: "dlt645-2007"
@@ -43287,7 +43295,7 @@ data_items:
     length: 4
     unit: "元"
     decimals: 2
-    type: BCD
+    type: bcd
   - id: "00900201"
     name: "（当前）透支金额"
     protocol: "dlt645-2007"
@@ -43295,7 +43303,7 @@ data_items:
     length: 4
     unit: "元"
     decimals: 2
-    type: BCD
+    type: bcd
   - id: "022000FF"
     name: "电能质量测量数据块"
     protocol: "dlt645-2007"

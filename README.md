@@ -44,4 +44,4 @@ cargo run --manifest-path compiler\spec-tools\Cargo.toml --release -- validate -
 cargo run --manifest-path compiler\spec-tools\Cargo.toml --release -- compile --input schema --output protocol-dictionary.bin
 ```
 
-`compiler/spec-tools` 通过 workspace 中的 Git Cargo 依赖直接使用 `spec-engine` 仓库的 `spec-compiler` 包，不再复制或维护编译器源码快照。修改编译器后推送到 `spec-engine` 的 `main` 分支，协议仓库下次构建即可获取更新，无需同步源码快照。`spec-engine/schema` 保留为现有 `embedded-schema` 构建的兼容副本；后续协议配置以本仓库为发布源。
+`compiler/spec-tools` 通过 workspace 中的 Git Cargo 依赖直接使用 `spec-engine` 仓库的 `spec-compiler` 包，不再复制或维护编译器源码快照。Cargo 会根据 `compiler/Cargo.lock` 固定 Git 依赖的提交；因此 `spec-engine` 的 `main` 更新后，不会自动切换到新提交。需要更新编译器时，在本仓库根目录运行 `cargo update --manifest-path compiler/Cargo.toml -p spec-compiler`，并提交更新后的 `compiler/Cargo.lock`。这样编译器始终从 TOML 声明的 Git 依赖获取，不需要使用本地源码路径；协议 YAML 仍可从本地 `schema` 目录读取。`spec-engine/schema` 保留为现有 `embedded-schema` 构建的兼容副本；后续协议配置以本仓库为发布源。

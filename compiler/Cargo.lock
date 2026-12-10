@@ -248,7 +248,7 @@ dependencies = [
 [[package]]
 name = "spec-compiler"
 version = "0.2.0"
-source = "git+https://github.com/zerojacks/spec-engine?branch=main#230bd0d8b9da68791ae5ed8415afba6c2ac52134"
+source = "git+https://github.com/zerojacks/spec-engine?branch=main#504492031a995b00d26d027018bd83a750a5128a"
 dependencies = [
  "bincode",
  "serde",
