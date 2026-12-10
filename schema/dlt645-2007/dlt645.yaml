@@ -43690,3 +43690,22 @@ data_items:
                   unit: "分钟"
                   type: bin
                   endian: little
+  - id: "02E00002"
+    name: "电瓶车充电告警"
+    protocol: "dlt645-2007"
+    region: ["南网"]
+    length: 1
+    type: bcd
+    enum:
+      "00": "无电瓶车充电"
+      "01": "有电瓶车充电"
+      
+  - id: "02E80002"
+    name: "电瓶车充电告警"
+    protocol: "dlt645-2007"
+    region: ["广东"]
+    length: 1
+    type: bcd
+    enum:
+      "00": "无电瓶车充电"
+      "01": "有电瓶车充电"

@@ -2978,7 +2978,7 @@ data_items:
     decimals: 0
   - id: "02E00002"
     name: "电瓶车充电告警"
-    protocol: "dlt645-2007"
+    protocol: "csg13"
     region: ["南网"]
     length: 1
     type: bcd
@@ -2988,14 +2988,14 @@ data_items:
       
   - id: "02E80002"
     name: "电瓶车充电告警"
-    protocol: "dlt645-2007"
+    protocol: "csg13"
     region: ["广东"]
     length: 1
     type: bcd
     enum:
       "00": "无电瓶车充电"
       "01": "有电瓶车充电"
-      
+
   - id: "04000101"
     name: "日期及星期"
     protocol: "csg13"
