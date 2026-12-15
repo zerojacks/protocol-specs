@@ -112,7 +112,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   notify-protocol-viewer:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build, deploy]
     runs-on: ubuntu-latest
     steps:
@@ -133,7 +133,7 @@ jobs:
             --data '{"event_type":"protocol-specs-published"}'
 
   redeploy-vercel:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build, deploy]
     runs-on: ubuntu-latest
     steps:
