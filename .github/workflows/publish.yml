@@ -26,6 +26,23 @@ jobs:
       - name: Check out protocol specs
         uses: actions/checkout@v4
 
+      - name: Check out spec-engine
+        uses: actions/checkout@v4
+        with:
+          repository: zerojacks/spec-engine
+          ref: main
+          path: spec-engine
+          token: ${{ secrets.DEPENDENCY_REPOSITORIES_TOKEN }}
+          persist-credentials: false
+
+      - name: Use checked-out spec-compiler
+        run: |
+          cat >> compiler/Cargo.toml <<EOF
+
+          [patch."https://github.com/zerojacks/spec-engine"]
+          spec-compiler = { path = "$GITHUB_WORKSPACE/spec-engine/spec-compiler" }
+          EOF
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
@@ -93,3 +110,40 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-protocol-viewer:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch protocol-viewer deployment
+        env:
+          TOKEN: ${{ secrets.PROTOCOL_VIEWER_DISPATCH_TOKEN }}
+        run: |
+          if [[ -z "$TOKEN" ]]; then
+            echo "PROTOCOL_VIEWER_DISPATCH_TOKEN is required to trigger protocol-viewer." >&2
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url https://api.github.com/repos/zerojacks/protocol-viewer/dispatches \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --data '{"event_type":"protocol-specs-published"}'
+
+  redeploy-vercel:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deployment
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [[ -z "$DEPLOY_HOOK_URL" ]]; then
+            echo "VERCEL_DEPLOY_HOOK_URL is required to trigger Vercel." >&2
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --request POST "$DEPLOY_HOOK_URL"
