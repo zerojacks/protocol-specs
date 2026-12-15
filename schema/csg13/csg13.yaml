@@ -28036,7 +28036,7 @@ templates:
         time: "ssmmhhDDMMYY"
       - name: 发生时数据
         type: di_sequence
-        items: [ "E1800030" ]
+        items: [ "E1800030", "E1800031" ]
 
   - id: ARD40_SYS
     protocol: csg13
