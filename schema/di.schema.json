@@ -5,7 +5,12 @@
   "description": "对应 build.rs 里 RawDict/RawField/RawTemplate 的结构，字段名、必填关系、取值范围都跟 Rust 端反序列化逻辑严格对齐。接入 VSCode 的 redhat.vscode-yaml 插件后，能在编辑 schema/<protocol>/*.yaml 时实时标红非法写法、给字段名和 type 取值自动补全，不用等 cargo build 才发现问题。用法：在 yaml 文件第一行加 `# yaml-language-server: $schema=../di.schema.json`（相对路径按实际目录层级调整）。",
   "type": "object",
   "additionalProperties": false,
+  "required": ["dictionary_type"],
   "properties": {
+    "dictionary_type": {
+      "const": "di",
+      "description": "配置类型标识；DI 配置必须为 di。"
+    },
     "templates": {
       "type": "array",
       "description": "可复用的字段组模板列表（不是以 template_id 为 key 的字典！同一个 id 可以在不同 protocol/region 下重复出现，按 (id, protocol, region, dir) 四元组区分）。",

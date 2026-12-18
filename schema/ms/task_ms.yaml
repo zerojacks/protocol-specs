@@ -1,3 +1,5 @@
+dictionary_type: di
+
 data_items:
   - id: "01"
     name: "全部用户类型"

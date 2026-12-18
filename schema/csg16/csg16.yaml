@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=../di.schema.json
+dictionary_type: di
 
 # Generated from ../../../../CSG13.xml according to docs/DI dictionary YAML schema design.
 # Nested XML dataItem ids are preserved when they are valid hexadecimal DI ids.
@@ -749,4 +750,3 @@ templates:
       - name: "从节点相位信息"
         length: 2
         type: bin
-
