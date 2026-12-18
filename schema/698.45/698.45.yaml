@@ -2525,13 +2525,13 @@ classes:
         type: array
         element: {type_ref: c4_2}
         name: 总及分相数值数组
-        index_names: {1: 总}
+        index_names: {1: 总, 2: A相, 3: B相, 4: C相}
       3: {type: Scaler_Unit, name: 换算及单位}
       31:
         type: array
         element: {type_ref: c4_5}
         name: 带品质的总及分相数值数组
-        index_names: {1: 总}
+        index_names: {1: 总, 2: A相, 3: B相, 4: C相}
   - class_id: 5
     name: 谐波变量类
     attrs:
