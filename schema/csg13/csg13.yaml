@@ -24384,6 +24384,7 @@ data_items:
     name: "中继转发"
     protocol: "csg13"
     region: ["南网"]
+    dir: "0"
     fields:
       - name: "中继类型"
         length: 1
@@ -24415,10 +24416,28 @@ data_items:
         type: external
         length_ref: frame_length
 
+  - id: "E3020001"
+    name: "中继转发"
+    protocol: "csg13"
+    region: ["南网"]
+    dir: "1"
+    fields:
+      - name: "中继类型"
+        length: 1
+        type: bcd
+      - name: "中继报文长度"
+        length: 1
+        type: bin
+        ref_id: frame_length
+      - name: "中继报文"
+        type: external
+        length_ref: frame_length
+
   - id: "E3020002"
     name: "中继转发"
     protocol: "csg13"
     region: ["南网"]
+    dir: "0"
     fields:
       - name: "中继类型"
         length: 1
@@ -24442,6 +24461,24 @@ data_items:
         length: 1
         type: bin
         unit: "s"
+      - name: "中继报文长度"
+        length: 2
+        type: bin
+        endian: little
+        ref_id: frame_length
+      - name: "中继报文"
+        type: external
+        length_ref: frame_length
+        
+  - id: "E3020002"
+    name: "中继转发"
+    protocol: "csg13"
+    region: ["南网"]
+    dir: "1"
+    fields:
+      - name: "中继类型"
+        length: 1
+        type: bcd
       - name: "中继报文长度"
         length: 2
         type: bin
