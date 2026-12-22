@@ -26487,11 +26487,13 @@ data_items:
     protocol: "csg13"
     region: ["南网"]
     length: 6
+    type: hex
   - id: "E0800051"
     name: "户号"
     protocol: "csg13"
     region: ["南网"]
     length: 20
+    type: hex
     
   - id: "E0800032"
     name: "负荷曲线补采补上送控制"
