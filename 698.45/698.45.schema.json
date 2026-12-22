@@ -1,0 +1,749 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./698.45.schema.json",
+  "title": "DL/T 698.45 OAD 字典 Schema",
+  "description": "对应 spec-69845 的 RawDictionary/RawTypeNode 等结构。用于 YAML 编辑器即时检查配置字段及基本格式；类型引用、特性合并和协议语义仍以 spec-engine 编译器校验为准。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dictionary_type",
+    "format_version",
+    "protocol",
+    "default_region",
+    "classes",
+    "objects"
+  ],
+  "properties": {
+    "dictionary_type": {
+      "const": "dlt698.45-oad",
+      "description": "字典类型标识；DL/T 698.45 OAD 配置必须为 dlt698.45-oad。"
+    },
+    "format_version": {
+      "const": 4,
+      "description": "当前 OAD 字典格式版本。"
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "default_region": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^,\\s]+$"
+    },
+    "types": {
+      "type": "object",
+      "description": "可复用的命名类型，值必须是带 type 或 type_ref 的完整类型节点。",
+      "additionalProperties": {
+        "$ref": "#/$defs/completeTypeNode"
+      }
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/class"
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    }
+  },
+  "$defs": {
+    "regionList": {
+      "type": "array",
+      "description": "适用地区列表；每个分组单独列出，不要使用逗号拼接。",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "pattern": "[,\\s]"
+        }
+      }
+    },
+    "class": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class_id",
+        "name",
+        "attrs"
+      ],
+      "properties": {
+        "class_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "region": {
+          "$ref": "#/$defs/regionList"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attributes"
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oi",
+        "class_id",
+        "name",
+        "attrs"
+      ],
+      "properties": {
+        "oi": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{4}$",
+          "description": "4 位十六进制 OI。"
+        },
+        "class_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "region": {
+          "$ref": "#/$defs/regionList"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attributes"
+        }
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "description": "属性编号仅允许 2..31；属性 0/1 由运行时内置。",
+      "propertyNames": {
+        "pattern": "^(?:[2-9]|[12][0-9]|3[01])$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/typeNode"
+      }
+    },
+    "typeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "bool",
+            "bit-string",
+            "double-long",
+            "double-long-unsigned",
+            "octet-string",
+            "visible-string",
+            "UTF8-string",
+            "integer",
+            "long",
+            "unsigned",
+            "long-unsigned",
+            "long64",
+            "long64-unsigned",
+            "enum",
+            "float32",
+            "float64",
+            "date_time",
+            "date",
+            "time",
+            "date_time_s",
+            "OI",
+            "OAD",
+            "ROAD",
+            "OMD",
+            "TI",
+            "TSA",
+            "MAC",
+            "RN",
+            "Region",
+            "Scaler_Unit",
+            "RSD",
+            "CSD",
+            "MS",
+            "SID",
+            "SID_MAC",
+            "COMDCB",
+            "RCSD",
+            "VQDS",
+            "Checksum",
+            "array",
+            "structure",
+            "choice",
+            "any",
+            "instance-specific",
+            "null"
+          ]
+        },
+        "type_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "element": {
+          "$ref": "#/$defs/completeTypeNode"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/structureField"
+          }
+        },
+        "choices": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "null",
+              "array",
+              "structure",
+              "bool",
+              "bit-string",
+              "double-long",
+              "double-long-unsigned",
+              "octet-string",
+              "visible-string",
+              "UTF8-string",
+              "integer",
+              "long",
+              "unsigned",
+              "long-unsigned",
+              "long64",
+              "long64-unsigned",
+              "enum",
+              "float32",
+              "float64",
+              "date_time",
+              "date",
+              "time",
+              "date_time_s",
+              "OI",
+              "OAD",
+              "ROAD",
+              "OMD",
+              "TI",
+              "TSA",
+              "MAC",
+              "RN",
+              "Region",
+              "Scaler_Unit",
+              "RSD",
+              "CSD",
+              "MS",
+              "SID",
+              "SID_MAC",
+              "COMDCB",
+              "RCSD",
+              "VQDS",
+              "Checksum"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/typeNode"
+          }
+        },
+        "open": {
+          "type": "boolean"
+        },
+        "rest_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scaler": {
+          "type": "integer",
+          "minimum": -128,
+          "maximum": 127
+        },
+        "enum": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "bits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/bit"
+          }
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "format": {
+          "type": "string"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "features": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-7]$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/typeNode"
+          }
+        },
+        "index_mode": {
+          "type": "string",
+          "enum": [
+            "element",
+            "record",
+            "none"
+          ]
+        },
+        "index_names": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "index_name_template": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "type",
+              "type_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "array"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "fields"
+                  ]
+                },
+                {
+                  "required": [
+                    "choices"
+                  ]
+                },
+                {
+                  "required": [
+                    "open"
+                  ]
+                },
+                {
+                  "required": [
+                    "rest_name"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "structure"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "element"
+                  ]
+                },
+                {
+                  "required": [
+                    "choices"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "choice"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "element"
+                  ]
+                },
+                {
+                  "required": [
+                    "fields"
+                  ]
+                },
+                {
+                  "required": [
+                    "open"
+                  ]
+                },
+                {
+                  "required": [
+                    "rest_name"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "bool",
+                  "bit-string",
+                  "double-long",
+                  "double-long-unsigned",
+                  "octet-string",
+                  "visible-string",
+                  "UTF8-string",
+                  "integer",
+                  "long",
+                  "unsigned",
+                  "long-unsigned",
+                  "long64",
+                  "long64-unsigned",
+                  "enum",
+                  "float32",
+                  "float64",
+                  "date_time",
+                  "date",
+                  "time",
+                  "date_time_s",
+                  "OI",
+                  "OAD",
+                  "ROAD",
+                  "OMD",
+                  "TI",
+                  "TSA",
+                  "MAC",
+                  "RN",
+                  "Region",
+                  "Scaler_Unit",
+                  "RSD",
+                  "CSD",
+                  "MS",
+                  "SID",
+                  "SID_MAC",
+                  "COMDCB",
+                  "RCSD",
+                  "VQDS",
+                  "Checksum",
+                  "any",
+                  "instance-specific",
+                  "null"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "element"
+                  ]
+                },
+                {
+                  "required": [
+                    "fields"
+                  ]
+                },
+                {
+                  "required": [
+                    "choices"
+                  ]
+                },
+                {
+                  "required": [
+                    "open"
+                  ]
+                },
+                {
+                  "required": [
+                    "rest_name"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type_ref"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "element"
+                  ]
+                },
+                {
+                  "required": [
+                    "fields"
+                  ]
+                },
+                {
+                  "required": [
+                    "choices"
+                  ]
+                },
+                {
+                  "required": [
+                    "open"
+                  ]
+                },
+                {
+                  "required": [
+                    "rest_name"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "rest_name"
+            ]
+          },
+          "then": {
+            "required": [
+              "open"
+            ],
+            "properties": {
+              "open": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "namedTypeNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typeNode"
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "required": [
+                "type_ref"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "completeTypeNode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/namedTypeNode"
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "array"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "element"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "structure"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fields"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "choice"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "choices"
+            ]
+          }
+        }
+      ]
+    },
+    "structureField": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/completeTypeNode"
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "bit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "range",
+        "name"
+      ],
+      "properties": {
+        "range": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enum": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "size": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}
